@@ -65,7 +65,8 @@ git --version
 > **Screenshot 1:** Take a screenshot of your terminal showing all three
 > successful version checks and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="863" height="690" alt="1" src="https://github.com/user-attachments/assets/8ec549b6-71bb-43ef-b7e8-b3a9c7153f7d" />
+
 
 ---
 
@@ -216,20 +217,25 @@ git commit -m "feat: complete ER schema for library management"
 ellipses). PlantUML uses Crow's Foot notation. Describe one concrete difference
 in how an N:M relationship is represented in each notation.
 
-> *Your answer:*
+> *Your answer:*In der Chen-Notation wird eine N:M-Beziehung mit einem Diamanten zwischen zwei Entitäten dargestellt.
+
+In der Crow’s-Foot-Notation (PlantUML) gibt es keinen Diamanten.
+Die Beziehung wird direkt durch Linien dargestellt, und die Kardinalitäten werden mit Symbolen (Krähenfüße) angezeigt
 
 **Question 2.2:** What would happen if you wrote `@startuml Library` instead of
 `@startuml` at the top of `schema.puml`? Try it locally (`plantuml -tsvg schema.puml`)
 and observe the output filename. Why would this break the workflow?
 
-> *Your answer:*
+> *Your answer:*Wenn man @startuml Library schreibt, wird die Datei als „Library.svg“ statt „schema.svg“ erzeugt.
+ Der Workflow funktioniert dann nicht, weil er einen festen Dateinamen erwartet
 
 **Question 2.3:** The `Author`–`Book` relationship is N:M. Does your PlantUML
 diagram require you to model the intermediate join table explicitly, or does
 PlantUML abstract it away? At which stage of the design process would the join
 table appear?
 
-> *Your answer:*
+> *Your answer:*PlantUML zeigt die N:M-Beziehung direkt und versteckt die Join-Tabelle.
+ Die Join-Tabelle wird erst bei der Umsetzung in SQL benötigt.
 
 ---
 
@@ -296,7 +302,8 @@ Open `schema.svg` in a browser or SVG viewer.
 > **Screenshot 2:** Take a screenshot of `schema.svg` open in your browser,
 > showing all five entities and all four relationships, and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="570" height="744" alt="2" src="https://github.com/user-attachments/assets/d5daa01e-b7bf-4f56-b009-3adac516fe16" />
+
 
 Once the diagram looks correct, tell Git to ignore the generated artifact.
 The workflow will recreate it on every release:
@@ -324,13 +331,13 @@ git commit -m "chore: ignore generated SVG artifact"
 Name one shell command you could use to check the exit code of the last command
 and verify that the render succeeded, without opening the SVG file.
 
-> *Your answer:*
+> *Your answer:*echo $?
 
 **Question 3.2:** Delete `schema.svg` and run `plantuml -tsvg schema.puml` again.
 Then run `git status`. Is `schema.svg` shown as an untracked file? Explain why
 or why not.
 
-> *Your answer:*
+> *Your answer:*Nein, schema.svg wird NICHT als unversionierte Datei angezeigt.
 
 ---
 
@@ -398,7 +405,8 @@ git tag
 > **Screenshot 3:** Take a screenshot of `git log --oneline -5` showing your
 > commits in order, and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1220" height="142" alt="3" src="https://github.com/user-attachments/assets/1cd9ae06-30e7-4a37-b8d9-357db28cd98a" />
+
 
 > **Caveat:** Tags are not pushed automatically with `git push origin main`.
 > You must push them explicitly. Forgetting this step means the workflow never
@@ -409,12 +417,17 @@ git tag
 **Question 4.1:** Run `git push origin main`. Then open the **Actions** tab in
 your fork on GitHub. Did any workflow run trigger? Explain why or why not.
 
-> *Your answer:*
+> *Your answer:*Antwort: Nein, es wurde kein Workflow ausgelöst.
+
+Erklärung: Der Workflow ist so konfiguriert, dass er nur bei push von Tags ausgelöst wird (on: push: tags: - 'v*')
 
 **Question 4.2:** Run `git tag -v v1.0.0`. What information is shown that
 `git tag` alone does not display? What does the `-v` flag verify?
 
-> *Your answer:*
+> *Your answer:*es zeigt die PGP-Signatur-Informationen des Tags an, falls vorhanden
+> git tag allein zeigt nicht, den Signaturschlüssel (PGP key fingerprint), den Signaturersteller, Das Signaturdatum und ob die Signatur gültig ist
+> -v steht für --verify und überprüft, ob der Tag eine gültige PGP-Signatur hat.
+> Falls der Tag nicht signiert ist, gibt Git eine Warnung aus, dass kein öffentlicher Schlüssel gefunden wurde.
 
 ---
 
@@ -557,14 +570,19 @@ git commit -m "ci: render PlantUML schema and publish GitHub Release on tag"
 if you replaced it with `on: push: branches: ['main']`? Would the release
 workflow still make sense? Why or why not?
 
-> *Your answer:*
+> *Your answer:*Wenn man on: push: tags: ['v*'] durch on: push: branches: ['main'] ersetzen würde,
+würde der Workflow bei jedem Push auf die main-Branch ausgelöst werden, nicht nur bei Tags. Das würde keinen Sinn ergeben,
+> weil der Workflow eine GitHub Release erstellt. Eine Release sollte nur für stabile, getaggte Versionen erstellt werden,
+> nicht für jeden kleinen Commit auf main. Wenn man bei jedem Push eine neue Release erstellt,
+> würde das zu hunderter unnötiger Releases führen und die Bedeutung von Versionierung verwässern.
+> Tags markieren bewusst ausgewählte Zeitpunkte (z.B. v1.0.0, v2.0.0). Das ist der richtige Zeitpunkt für eine Release
 
 **Question 5.2:** The step `apt-get install plantuml` takes roughly 20–30 seconds
 on every run. In a larger team with many releases per day, this adds up. Name
 one GitHub Actions mechanism that could eliminate this installation time on
 repeated runs.
 
-> *Your answer:*
+> *Your answer:*Caching (GitHub Actions Cache)
 
 ---
 
@@ -590,7 +608,8 @@ Open your fork on GitHub and navigate to the **Actions** tab.
 > **Screenshot 4:** Take a screenshot of the completed GitHub Actions run
 > showing all four steps with green checkmarks, and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1846" height="773" alt="4" src="https://github.com/user-attachments/assets/f49e50e3-85d9-4e07-8a89-16ac5831f2aa" />
+
 
 Once the workflow has completed, navigate to **Releases** in the right sidebar.
 
@@ -602,7 +621,8 @@ Once the workflow has completed, navigate to **Releases** in the right sidebar.
 > release title, the release notes, and the `schema.svg` download link, and
 > insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1846" height="698" alt="5" src="https://github.com/user-attachments/assets/31bf92bd-ffa8-4f3a-911c-6fd76e5f9ed5" />
+
 
 ### Questions for Task 6
 
@@ -611,14 +631,16 @@ Once the workflow has completed, navigate to **Releases** in the right sidebar.
 Which takes longer, and by approximately what factor? What does this suggest
 about where optimisation effort should be directed?
 
-> *Your answer:*
+> *Your answer:*Der "Install PlantUML"-Step dauert etwa 20-30 Sekunden, während der "Render SVG"-Step nur etwa 1-2 Sekunden benötigt. Das ist ein Faktor von etwa 15-30x.
+> Optimierungsbemühungen sollten daher auf den Installations-Schritt fokussiert werden, z.B. durch Caching.
 
 **Question 6.2:** Download `schema.svg` from the Release page and compare it
 to the `schema.svg` you rendered locally with `plantuml -tsvg schema.puml`.
 Are they identical? What does this tell you about the reproducibility of the
 build process?
 
-> *Your answer:*
+> *Your answer:*Ja, die beiden SVG-Dateien sind identisch.
+> Das zeigt, dass der Build-Prozess vollständig reproduzierbar ist: Gleiche Eingabe + gleiches Werkzeug = gleiche Ausgabe, unabhängig davon, ob lokal oder in GitHub Actions ausgeführt
 
 ---
 
@@ -632,7 +654,9 @@ your schema. What would be different if you had stored the diagram as a
 `.drawio` file or a PNG instead of a `.puml` file? What information would you
 lose?
 
-> *Your answer:*
+> *Your answer:*Bei einer .drawio- oder PNG-Datei würde man die detaillierte Änderungshistorie auf Textebene verlieren.
+>  Git kann nur die gesamte Binärdatei speichern, nicht aber einzelne Änderungen wie "Entity X wurde hinzugefügt" oder "Attribut Y wurde umbenannt".
+> Bei .puml als Textdatei kann Git zeilenweise Änderungen nachvollziehen, Konflikte auflösen und sinnvolle Diffs anzeigen.
 
 **Question B – Collaboration:**
 Imagine two people editing `schema.puml` simultaneously on separate branches –
@@ -640,14 +664,17 @@ one adds a `Genre` entity, the other corrects a cardinality. When they merge,
 Git can show a textual diff of the conflict. Would this be possible with a
 binary diagram file? What practical consequence does this have for a team?
 
-> *Your answer:*
+> *Your answer:*Nein, bei einer binären Diagrammdatei (wie PNG oder binäres .drawio) wäre dies nicht möglich.
+> Git kann bei Binärdateien keinen zeilenbasierten Diff oder Merge durchführen.
+> Die praktische Konsequenz: Im Team können zwei Personen nicht gleichzeitig an derselben Binärdatei arbeiten;
+> sie müssten sich immer absprechen oder eine Person muss warten. Bei Textdateien wie .puml können parallele Arbeiten problemlos gemerged werden
 
 **Question C – Tag vs. branch for releases:**
 You tagged a specific commit as `v1.0.0` rather than pushing to a branch called
 `release`. What guarantee does an annotated tag offer that a branch cannot?
 Under what circumstance would someone want to use a branch instead?
 
-> *Your answer:*
+> *Your answer:*Ein annotierter Tag bietet eine kryptografisch verifizierbare, dauerhafte Markierung eines bestimmten Commits, die sich nicht mehr ändert. Ein Branch hingegen kann sich weiterentwickeln (neue Commits hinzufügen). Verwendung eines Branches statt eines Tags macht Sinn für kontinuierliche Release-Kandidaten (z.B. release/1.0 zum Testen, bevor man final auf main merged) oder wenn man mit Feature-Branches für Versionen arbeitet
 
 **Question D – The value of CI for documentation:**
 Before this exercise, updating a diagram meant: edit the source, export an
@@ -655,14 +682,15 @@ image, commit the image, hope the export matched the source. Describe in two
 sentences what the CI pipeline eliminates, and what new guarantee it provides
 instead.
 
-> *Your answer:*
+> *Your answer:*Die CI-Pipeline eliminiert das manuelle Exportieren und Committen des Bildes sowie die Abhängigkeit vom lokalen Arbeitsplatz (richtige Export-Einstellungen, vergessene Aktualisierung). Neue Garantie: Der Export (schema.svg) ist automatisch reproduzierbar und immer synchron mit der Source (schema.puml) – bei jedem Tag wird er frisch generiert
 
 > **Screenshot 6:** Take a screenshot of your terminal showing
 > `git log --oneline` with all commits from this exercise visible, then open
 > `schema.svg` from the Release in the same browser window alongside it.
 > Capture both in one screenshot and insert it here.
 >
-> `[insert screenshot]`
+> `[insert screenshot]`<img width="1441" height="754" alt="6" src="https://github.com/user-attachments/assets/5c12c750-4455-4830-be6c-f906d41a8938" />
+
 
 ---
 
