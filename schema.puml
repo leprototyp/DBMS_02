@@ -56,29 +56,13 @@ entity "Loan" as L {
 
 ' ============================================================
 ' TODO: Add relationships here
-'
-' Crow's Foot notation:
-'   ||   exactly one     (mandatory one)
-'   |{   one or more     (one or more)
-'   o{   zero or more    (zero or more)
-'   o|   zero or one     (optional one)
-'
-' Syntax:
-'   EntityA [left-notation]--[right-notation] EntityB : "label"
-'
-' Example:
-'   Department ||--|{ Employee : "employs"
-'   (A department employs 1..N employees;
-'    an employee belongs to exactly one department.)
-'
-' Your task -- model these four relationships from the scenario:
-'
-'   1. Author  -- writes --          Book    (N:M)
-'   2. Book    -- is available as -- Copy    (1:1..N)
-'   3. Member  -- places --          Loan    (1:0..N)
-'   4. Copy    -- is borrowed in --  Loan    (1:0..N)
-'
 ' ============================================================
 
+A }|--|{ B : "writes"
+B ||--|{ C : "is available as"
+M ||--o{ L : "places"
+C ||--o{ L : "is borrowed in"
+
+' ============================================================
 
 @enduml
